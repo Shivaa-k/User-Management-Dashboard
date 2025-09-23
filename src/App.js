@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import UserList from './components/UserList';
 import UserForm from './components/UserForm';
 import FilterModal from './components/FilterModal';
@@ -26,7 +26,7 @@ function App() {
 
   useEffect(() => {
     applyFiltersAndSearch();
-  }, [users, filters, searchTerm, sortBy]);
+  }, [applyFiltersAndSearch]);
 
   const loadUsers = async () => {
     setLoading(true);
@@ -41,7 +41,7 @@ function App() {
     }
   };
 
-  const applyFiltersAndSearch = () => {
+  const applyFiltersAndSearch = useCallback(() => {
     let filtered = [...users];
 
     if (searchTerm) {
@@ -69,7 +69,7 @@ function App() {
 
     setFilteredUsers(filtered);
     setCurrentPage(1);
-  };
+  }, [users, filters, searchTerm, sortBy]);
 
   const handleAddUser = async (userData) => {
     try {

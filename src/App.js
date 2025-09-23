@@ -20,27 +20,6 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    loadUsers();
-  }, []);
-
-  useEffect(() => {
-    applyFiltersAndSearch();
-  }, [applyFiltersAndSearch]);
-
-  const loadUsers = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await getUsers();
-      setUsers(data);
-    } catch (err) {
-      setError('Failed to load users. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const applyFiltersAndSearch = useCallback(() => {
     let filtered = [...users];
 
@@ -70,6 +49,29 @@ function App() {
     setFilteredUsers(filtered);
     setCurrentPage(1);
   }, [users, filters, searchTerm, sortBy]);
+
+  const loadUsers = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await getUsers();
+      setUsers(data);
+    } catch (err) {
+      setError('Failed to load users. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadUsers();
+  }, [loadUsers]);
+
+  useEffect(() => {
+    applyFiltersAndSearch();
+  }, [applyFiltersAndSearch]);
+
+
 
   const handleAddUser = async (userData) => {
     try {
